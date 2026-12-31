@@ -350,13 +350,13 @@ jobs:
         path: eform-service-outer-inner-resource-plugin
     - name: Get the version release
       id: get_release_version
-      run: echo ::set-output name=VERSION::$(cd main && git describe --abbrev=0 --tags | cut -d "v" -f 2)
+      run: echo ::set-output name=VERSION::$(cd main && git describe --abbrev=0 --tags --match 'v*' | cut -d "v" -f 2)
     - name: Get the version
       id: get_version
-      run: echo ::set-output name=VERSION::$(cd eform-service-outer-inner-resource-plugin && git describe --abbrev=0 --tags | cut -d "v" -f 2)
+      run: echo ::set-output name=VERSION::$(cd eform-service-outer-inner-resource-plugin && git describe --abbrev=0 --tags --match 'v*' | cut -d "v" -f 2)
     - name: Get the service version
       id: get_service_version
-      run: echo ::set-output name=FRONTENDVERSION::$(cd eform-debian-service && git describe --abbrev=0 --tags | cut -d "v" -f 2)
+      run: echo ::set-output name=FRONTENDVERSION::$(cd eform-debian-service && git describe --abbrev=0 --tags --match 'v*' | cut -d "v" -f 2)
     - name: Copy Docker file
       run: cp main/Dockerfile-service Dockerfile
     - name: Build the tagged Docker image
@@ -471,7 +471,7 @@ jobs:
     - run: docker load -i outer-inner-resource-container.tar    
     - name: Get the version release
       id: get_release_version
-      run: echo ::set-output name=VERSION::$(cd main && git describe --abbrev=0 --tags | cut -d "v" -f 2)
+      run: echo ::set-output name=VERSION::$(cd main && git describe --abbrev=0 --tags --match 'v*' | cut -d "v" -f 2)
     - name: Login to DockerHub
       uses: docker/login-action@v3
       with:
@@ -500,7 +500,7 @@ jobs:
     - run: docker load -i outer-inner-resource-service-container.tar
     - name: Get the version release
       id: get_release_version
-      run: echo ::set-output name=VERSION::$(cd main && git describe --abbrev=0 --tags | cut -d "v" -f 2)
+      run: echo ::set-output name=VERSION::$(cd main && git describe --abbrev=0 --tags --match 'v*' | cut -d "v" -f 2)
     - name: Login to DockerHub
       uses: docker/login-action@v3
       with:
